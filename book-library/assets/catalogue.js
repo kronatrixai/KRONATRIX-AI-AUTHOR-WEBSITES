@@ -20,7 +20,7 @@ function update(sync=true){
  for(const b of buttons)b.setAttribute('aria-pressed',String(genre===b.dataset.genreFilter));
  if (mode.value==='clients') { empty.hidden=true; } else { empty.hidden=original>0; }
  if(clientEmpty)clientEmpty.hidden=clients>0||mode.value==='founding';
- count.textContent=`${original} founding · ${clients} client`;
+ count.textContent=`${original} Cornelius Aurelius ${original===1?'book':'books'} · ${clients} author ${clients===1?'preview':'previews'}`;
  const c=document.querySelector('#client-count');if(c)c.textContent=clients===1?'1 matching preview':`${clients} matching previews`;
  const shelf=document.querySelector('#client-previews');if(shelf)shelf.hidden=mode.value==='founding';
  const active=(q.value.trim()||genre!=='All Books'||mode.value!=='both'||sort.value!=='featured');
@@ -33,8 +33,9 @@ function update(sync=true){
    if(sort.value!=='featured')p.set('sort',sort.value);
    history.replaceState(null,'',location.pathname+(p.size?'?'+p:'')+location.hash);
  }
+ return clients;
 }
-form.addEventListener('submit',e=>{e.preventDefault();update();document.querySelector('#categories')?.scrollIntoView();});
+form.addEventListener('submit',e=>{e.preventDefault();const matches=update();document.querySelector(matches?'#client-previews':'#categories')?.scrollIntoView();});
 q.addEventListener('input',()=>update());
 sort.addEventListener('change',()=>update());mode.addEventListener('change',()=>update());
 for(const b of buttons)b.addEventListener('click',()=>{genre=b.dataset.genreFilter;update();});
